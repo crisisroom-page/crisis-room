@@ -83,7 +83,7 @@ body{font-family:var(--font-text);-webkit-text-size-adjust:100%;line-height:1.5}
 @keyframes pm-tap3{0%,3%{transform:translateY(0)}7%{transform:translateY(8px)}11%{transform:translateY(0)}18%{transform:translateY(8px)}22%{transform:translateY(0)}29%{transform:translateY(8px)}33%,100%{transform:translateY(0)}}
 @keyframes pm-beat{0%,3%{opacity:.18}7%{opacity:1}13%{opacity:1}24%,100%{opacity:.18}}
 @keyframes pm-settle{0%,6%{transform:translateY(0)}32%{transform:translateY(11px)}84%{transform:translateY(11px)}100%{transform:translateY(0)}}
-@keyframes pm-arrow{0%,18%{opacity:.15}45%{opacity:.75}80%,100%{opacity:.15}}
+@keyframes pm-arrow{0%,18%{opacity:.45}45%{opacity:1}80%,100%{opacity:.45}}
 @media(min-width:768px){.pm-panel{padding:22px}.pm-line{font-size:24px}.pm-play{width:auto;min-width:280px}.pm-figure-box{flex-basis:108px}.pm-head h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){.pm-fig-open-l,.pm-fig-open-r,.pm-fig-hand,.pm-fig-settle,.pm-fig-arrow,.pm-beat,.pm-word.is-loading{animation:none}.pm-beat{opacity:.55}}
 
@@ -101,49 +101,58 @@ body{font-family:var(--font-text);-webkit-text-size-adjust:100%;line-height:1.5}
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
 
   function figure(pose){
-    var LABEL = {still:'رسم متحرك لواحد واقف ثابت وإيديه مفتوحين على مستوى الوسط',beats:'رسم متحرك لواحد بيعدّ تلاتة بإيده اليمين وإيده الشمال على الملف',settle:'رسم متحرك لواحد إيديه قريبين من بعض وبينزلهم بهدوء'};
-    var G='#e9c877', D='#b9903c', INK='#14100a';
+    var LABEL = {still:'رسم متحرك لواحد واقف ببدلة وإيديه نازلة جنبه وبتتحرك بسيط',beats:'رسم متحرك لواحد ببدلة وإيده الشمال على ورقة وإيده اليمين بتوكّد',settle:'رسم متحرك لواحد ببدلة وإيديه قريبين من بعض وبينزلوا بهدوء'};
+    var G='#e9c877', D='#b9903c', INK='#14100a', CREAM='#e8dfcd', TR='#d8b463';
     function limb(d,w){ return '<path d="'+d+'" stroke="'+INK+'" stroke-width="'+(w+4.5)+'"/><path d="'+d+'" stroke="'+G+'" stroke-width="'+w+'"/>'; }
     function hand(x,y,w,h,r,tx,ty,tr){ return '<rect x="'+(x-2.5)+'" y="'+(y-2.5)+'" width="'+(w+5)+'" height="'+(h+5)+'" rx="'+(r+2.5)+'" fill="'+INK+'"/>'
       + '<circle cx="'+tx+'" cy="'+ty+'" r="'+(tr+2.4)+'" fill="'+INK+'"/>'
       + '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+G+'"/>'
       + '<circle cx="'+tx+'" cy="'+ty+'" r="'+tr+'" fill="'+G+'"/>'; }
+    function arrow(d){ return '<g class="pm-fig-arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="'+d+'" stroke="'+INK+'" stroke-width="8"/>'
+      + '<path d="'+d+'" stroke="'+G+'" stroke-width="3.6"/></g>'; }
 
-    // head, neck, jacket, hips, feet - each with a dark halo so the shapes stay separate
-    var bodyShape = '<circle cx="60" cy="23" r="11.5"/>'
-      + '<path d="M56 33h8v14h-8z"/>'
-      + '<path d="M60 44c-11 0-18 6-20 16-2 10-2 20-1 30 1 9 4 13 9 14h24c5-1 8-5 9-14 1-10 1-20-1-30-2-10-9-16-20-16z"/>'
-      + '<path d="M47 102h26l-1 16c0 4-3 7-7 7H55c-4 0-7-3-7-7z"/>'
-      + '<path d="M43 160h16a6 6 0 0 1 0 12H43a6 6 0 0 1 0-12z"/>'
-      + '<path d="M61 160h16a6 6 0 0 1 0 12H61a6 6 0 0 1 0-12z"/>';
-    var body = '<g fill="'+INK+'" transform="translate(0,1.5) scale(1.026)" transform-origin="60 95">'+bodyShape+'</g>'
+    // suit: head, neck, jacket (each with a dark halo), then shirt, tie, lapels
+    var bodyShape = '<circle cx="60" cy="22" r="11"/>'
+      + '<path d="M56 31h8v12h-8z"/>'
+      + '<path d="M60 43c-9 0-16 5-17 12-1 6-2 13-2 20 0 8 1 13 3 16 1 2 3 3 6 3h20c3 0 5-1 6-3 2-3 3-8 3-16 0-7-1-14-2-20-1-7-8-12-17-12z"/>';
+    var body = '<g fill="'+INK+'" transform="translate(0,1.4) scale(1.024)" transform-origin="60 95">'+bodyShape+'</g>'
       + '<g fill="'+G+'">'+bodyShape+'</g>';
-    var legs = '<g fill="none" stroke-linecap="round">'+limb('M53 120v46',11)+limb('M67 120v46',11)+'</g>';
+    var shirt = '<path d="M55 44h10v9l-5 7-5-7z" fill="'+CREAM+'"/>'
+      + '<path d="M57.5 44h5l-2.5 4z" fill="'+D+'"/>'
+      + '<path d="M60 48l2.5 3.5-2.5 12-2.5-12z" fill="'+D+'"/>'
+      + '<path d="M54 44l6 14-3.5 1.5-5-12z" fill="'+D+'"/>'
+      + '<path d="M66 44l-6 14 3.5 1.5 5-12z" fill="'+D+'"/>';
+    var legs = '<path d="M54 118V160" stroke="'+INK+'" stroke-width="16" stroke-linecap="round" fill="none"/>'
+      + '<path d="M66 118V160" stroke="'+INK+'" stroke-width="16" stroke-linecap="round" fill="none"/>'
+      + '<path d="M54 118V160" stroke="'+TR+'" stroke-width="11.5" stroke-linecap="round" fill="none"/>'
+      + '<path d="M66 118V160" stroke="'+TR+'" stroke-width="11.5" stroke-linecap="round" fill="none"/>';
+    var shoes = '<g fill="'+D+'"><path d="M41 158h14a5 5 0 0 1 0 10H41a5 5 0 0 1 0-10z"/>'
+      + '<path d="M65 158h14a5 5 0 0 1 0 10H65a5 5 0 0 1 0-10z"/></g>';
 
-    var arms='', hands='', extra='', over='';
+    var arms='', hands='', back='', over='';
     if(pose==='still'){
-      // elbows out, open palms forward at waist height
-      arms = limb('M43 60 40 88 39 100',9) + limb('M77 60 80 88 81 100',9);
-      hands = '<g class="pm-fig-open-l">'+hand(32,100,13,17,6.5,35,105,3.4)+'</g>'
-            + '<g class="pm-fig-open-r">'+hand(75,100,13,17,6.5,85,105,3.4)+'</g>';
+      // arms hang, hands at the thighs, drifting a little
+      arms = limb('M44 58 37 88 37 100',9) + limb('M76 58 83 88 83 100',9);
+      hands = '<g class="pm-fig-open-l">'+hand(30,98,13,16,6.5,42,103,3.4)+'</g>'
+            + '<g class="pm-fig-open-r">'+hand(77,98,13,16,6.5,87,103,3.4)+'</g>';
+      over = arrow('M95 94q9 5 7 13M98 104l3 4 4-3');
     }
     if(pose==='beats'){
-      // left hand flat on the file, right hand counting three beats
-      arms = limb('M43 60 34 86 31 102',9) + limb('M77 60 89 84 85 96',9);
-      hands = '<g>'+hand(25,105,16,9,4,23,108,3)+'</g>'
-            + '<g class="pm-fig-hand">'+hand(73,96,15,9,4,88,99,3)+'</g>';
-      extra = '<g class="pm-fig-file" transform="rotate(-4 40 126)">'
-            + '<path d="M19 110h40a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4v-24a4 4 0 0 1 4-4z" fill="#e8dfcd" stroke="'+INK+'" stroke-width="3"/>'
-            + '<g stroke="#a08f66" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M23 121h32"/><path d="M23 129h24"/></g>'
-            + '</g>';
+      // left hand flat on the sheet, right hand driving one point home
+      arms = limb('M44 58 37 86 34 100',9) + limb('M76 58 86 84 82 96',9);
+      hands = '<g>'+hand(23,100,15,9,4,36,104,3)+'</g>'
+            + '<g class="pm-fig-hand">'+hand(73,93,15,9,4,87,97,3)+'</g>';
+      back = '<g class="pm-fig-file" transform="rotate(-4 34 118)">'
+            + '<path d="M16 104h38a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4v-22a4 4 0 0 1 4-4z" fill="'+CREAM+'" stroke="'+INK+'" stroke-width="3"/>'
+            + '<g stroke="#a08f66" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M20 114h30"/><path d="M20 122h22"/></g></g>';
+      over = arrow('M92 90v12M89 98l3 4 3-4');
     }
     if(pose==='settle'){
-      // hands meet near the belt, the palm settles on the phrase
-      arms = limb('M43 60 48 86 54 95',9) + limb('M77 60 72 86 66 95',9);
-      hands = '<g class="pm-fig-settle">'+hand(45,92,13,16,6,43.5,97,3.4)+hand(62,92,13,16,6,64.5,97,3.4)+'</g>';
-      over = '<g class="pm-fig-arrow" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-            + '<g stroke="'+INK+'" stroke-width="8"><path d="M95 96v17"/><path d="M87 105l8 9 8-9"/></g>'
-            + '<g stroke="'+G+'" stroke-width="3.5"><path d="M95 96v17" stroke-dasharray="3 5"/><path d="M87 105l8 9 8-9"/></g></g>';
+      // hands meet at the belt and settle down together
+      arms = limb('M44 58 48 86 54 96',9) + limb('M76 58 72 86 66 96',9);
+      hands = '<g class="pm-fig-settle">'+hand(43,94,13,16,6.5,40,99,3.4)+hand(64,94,13,16,6.5,70,99,3.4)+'</g>';
+      over = arrow('M92 96v13M89 104l3 4 3-4');
     }
 
     var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -151,7 +160,7 @@ body{font-family:var(--font-text);-webkit-text-size-adjust:100%;line-height:1.5}
     svg.setAttribute('viewBox','0 0 120 190');
     svg.setAttribute('role','img');
     svg.setAttribute('aria-label', LABEL[pose]||'');
-    svg.innerHTML = extra + body + legs
+    svg.innerHTML = back + body + shirt + legs + shoes
       + '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+arms+'</g>'
       + hands + over;
     return svg;
