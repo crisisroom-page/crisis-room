@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crisis Room">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Crisis Room</title>
+<style>
+:root{
+  --gold:#e9c877; --gold-2:#c8a24a; --ink:#f3ead9; --ink-2:#bdb09a; --ink-3:#9c917c;
+  --bg:#100d0a; --panel:#171310; --line:#33291b; --line-2:#4a3b22;
+  --font-text:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  --font-display:ui-serif,Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--font-text);-webkit-text-size-adjust:100%;line-height:1.5}
+.pm-page{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.pm-head{margin:8px 0 18px}
+.pm-head h1{margin:0;font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.1;color:#f6efdf;letter-spacing:-0.01em}
+.pm-fact{margin:10px 0 0;font-size:15px;color:var(--ink-2)}
+.pm-intro{margin:10px 0 0;font-size:15px;line-height:1.65;color:var(--ink-2)}
+.pm-group{margin:26px 0 0}
+.pm-group-label{margin:0;font-size:13px;letter-spacing:.02em;color:var(--ink-3)}
+.pm-group-head{margin:6px 0 12px;font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.25;color:#f6efdf}
+.pm-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px}
+.pm-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.pm-code{font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.06em;color:#14100b;background:var(--gold);border-radius:999px;padding:4px 12px}
+.pm-tone{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;border:1px solid var(--line-2);background:#1f1912;border-radius:999px;padding:5px 12px;font-size:13px}
+.pm-tone-name{color:var(--gold);font-weight:600}
+.pm-tone-note{color:var(--ink-2)}
+.pm-line{margin:0;color:var(--ink);font-size:21px;line-height:1.65;text-align:left}
+.pm-chunk{white-space:nowrap}
+.pm-word{font:inherit;color:var(--gold);background:transparent;border:0;margin:0;padding:2px 1px;border-radius:6px;box-shadow:inset 0 -2px 0 rgba(233,200,119,.55);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pm-word:active{background:rgba(233,200,119,.18)}
+.pm-word.is-playing{background:var(--gold);color:#14100b;box-shadow:none}
+.pm-word.is-loading{color:#f6e7bd;box-shadow:inset 0 -2px 0 rgba(233,200,119,.9);animation:pm-pulse 1s ease-in-out infinite}
+@keyframes pm-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.pm-pause{display:inline-block;vertical-align:-.12em;height:1.05em;margin:0 6px;border-radius:2px;background:var(--gold-2)}
+.pm-pause-short{width:3px}
+.pm-pause-long{width:8px;background:repeating-linear-gradient(90deg,#c8a24a 0 3px,transparent 3px 8px)}
+.pm-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;min-height:54px;margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(233,200,119,.07);border-inline-start:3px solid var(--gold-2)}
+.pm-note-word{font-size:16px;font-weight:600;color:var(--gold)}
+.pm-note-ar{font-size:15px;color:var(--ink)}
+.pm-note-hint{font-size:14px;color:var(--ink-3)}
+.pm-play{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:12px;padding:12px 18px;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(180deg,#efd492,#c8a24a);color:#1a1409;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pm-play:active{transform:translateY(1px)}
+.pm-play.is-playing{background:#241d13;border-color:#6a5530;color:var(--gold)}
+.pm-play-icon{font-size:13px}
+.pm-body{display:flex;align-items:center;gap:14px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#14100a}
+.pm-figure-box{flex:0 0 74px;display:flex;justify-content:center}
+.pm-figure{width:100%;height:auto;overflow:visible}
+.pm-body-text{flex:1 1 auto;min-width:0}
+.pm-body-title{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--gold)}
+.pm-body-steps{margin:0;padding:0;list-style:none;color:#e8dfcd;font-size:14px;line-height:1.55}
+.pm-body-steps li{position:relative;padding-inline-start:14px;margin-bottom:4px}
+.pm-body-steps li:last-child{margin-bottom:0}
+.pm-body-steps li::before{content:'•';position:absolute;inset-inline-start:0;color:var(--gold-2)}
+.pm-test{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 0 10px}
+.pm-test-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid #6a5530;background:#1f1912;color:var(--gold);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pm-test-state{font-size:14px;color:var(--ink-2)}
+.pm-hint{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:rgba(233,200,119,.1);border:1px solid var(--line-2);color:var(--ink);font-size:14px;line-height:1.55}
+.pm-error{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:rgba(237,49,62,.14);color:#ffb3b7;font-size:14px}
+.pm-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 8px;color:var(--ink-2);font-size:14px}
+.pm-closing{margin:30px 0 0;font-size:13px;line-height:1.6;color:var(--ink-3)}
+.pm-fig-hand-l{animation:pm-open-l 4.5s ease-in-out infinite}
+.pm-fig-hand-r{animation:pm-open-r 4.5s ease-in-out infinite}
+.pm-fig-hand{animation:pm-tap3 2.8s ease-in-out infinite}
+.pm-fig-settle{animation:pm-settle 4.5s ease-in-out infinite}
+.pm-fig-arrow{animation:pm-arrow 4.5s ease-in-out infinite}
+.pm-beat{opacity:.2}
+.pm-beat-1{animation:pm-beat 2.8s ease-in-out infinite}
+.pm-beat-2{animation:pm-beat 2.8s ease-in-out infinite .42s}
+.pm-beat-3{animation:pm-beat 2.8s ease-in-out infinite .84s}
+@keyframes pm-open-l{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-1.5px)}}
+@keyframes pm-open-r{0%,100%{transform:translate(0,0)}50%{transform:translate(4px,-1.5px)}}
+@keyframes pm-tap3{0%,3%{transform:translateY(0)}7%{transform:translateY(8px)}11%{transform:translateY(0)}18%{transform:translateY(8px)}22%{transform:translateY(0)}29%{transform:translateY(8px)}33%,100%{transform:translateY(0)}}
+@keyframes pm-beat{0%,3%{opacity:.18}7%{opacity:1}13%{opacity:1}24%,100%{opacity:.18}}
+@keyframes pm-settle{0%,6%{transform:translateY(0)}32%{transform:translateY(11px)}84%{transform:translateY(11px)}100%{transform:translateY(0)}}
+@keyframes pm-arrow{0%,18%{opacity:.15}45%{opacity:.75}80%,100%{opacity:.15}}
+@media(min-width:768px){.pm-panel{padding:22px}.pm-line{font-size:24px}.pm-play{width:auto;min-width:280px}.pm-figure-box{flex-basis:86px}.pm-head h1{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.pm-fig-hand-l,.pm-fig-hand-r,.pm-fig-hand,.pm-fig-settle,.pm-fig-arrow,.pm-beat,.pm-word.is-loading{animation:none}.pm-beat{opacity:.6}}
+
+#nl-badge-frame{display:none!important;visibility:hidden!important}
+</style>
+</head>
+<body>
+<main class="pm-page" id="root"></main>
+<script>
+(function(){
+  var DATA = {"lines":[{"id":"l25","code":"L25","slot":"السطر الأول","scene":"وزارة خارجية نورديا — المشهد الثالث","tone":"عادية","toneNote":"هادية وثابتة، بلا تصعيد","parts":[{"kind":"text","text":"But we have to be "},{"kind":"word","key":"honest"},{"kind":"text","text":" with "},{"kind":"word","key":"ourselves","tail":","},{"kind":"text","text":" "},{"kind":"pause","len":"short"},{"kind":"text","text":" "},{"kind":"word","key":"minister","tail":"."},{"kind":"text","text":" The port inspection report says the tanks were washed "},{"kind":"word","key":"atsea","tail":"."},{"kind":"text","text":" "},{"kind":"pause","len":"long"},{"kind":"text","text":" If that is "},{"kind":"word","key":"proven","tail":","},{"kind":"text","text":" our argument that the slick came from "},{"kind":"word","key":"another"},{"kind":"text","text":" ship "},{"kind":"pause","len":"short"},{"kind":"text","text":" "},{"kind":"word","key":"collapses","tail":"."},{"kind":"text","text":""}],"words":[{"key":"honest","display":"honest","note":"مضغوطة، صوت أوطى"},{"key":"ourselves","display":"ourselves","note":"بعدها سكتة قصيرة"},{"key":"minister","display":"Minister","note":"ترفع، وتثبت عليها"},{"key":"atsea","display":"at sea","note":"مضغوطة، بعدها سكتة طويلة"},{"key":"proven","display":"proven","note":"ترفع، وسكتة قصيرة"},{"key":"another","display":"another","note":"أبطأ وواضح"},{"key":"collapses","display":"collapses","note":"تنزل وتستقر"}]},{"id":"l59","code":"L59","slot":"السطر الثاني","scene":"جلسة المساعي الحميدة — المشهد السادس","tone":"حازمة","toneNote":"بلا عاطفة، ثلاث ضربات","parts":[{"kind":"text","text":"And even if we "},{"kind":"word","key":"grantthat","tail":","},{"kind":"text","text":" "},{"kind":"pause","len":"short"},{"kind":"text","text":" "},{"kind":"word","key":"article233"},{"kind":"text","text":" "},{"kind":"word","key":"obliges"},{"kind":"text","text":" you to respect the "},{"kind":"word","key":"safeguards"},{"kind":"text","text":" of Section Seven. "},{"kind":"pause","len":"long"},{"kind":"text","text":" And "},{"kind":"word","key":"article230"},{"kind":"text","text":" "},{"kind":"word","key":"limits"},{"kind":"text","text":" the penalty to a "},{"kind":"word","key":"monetaryfine","tail":"."},{"kind":"text","text":" "},{"kind":"pause","len":"long"},{"kind":"text","text":" So there is "},{"kind":"word","key":"nojustification"},{"kind":"text","text":" for imprisoning the master, nor for a bond of "},{"kind":"pause","len":"short"},{"kind":"text","text":" "},{"kind":"word","key":"fortymillion","tail":"."},{"kind":"text","text":""}],"words":[{"key":"grantthat","display":"grant that","note":"تسليم سريع، خفيفة"},{"key":"article233","display":"Article 233","note":"آرتيكل تو ثيرتي ثري"},{"key":"obliges","display":"obliges","note":"أوبلايجز: مضغوطة"},{"key":"safeguards","display":"safeguards","note":"سيف جاردز: أوضح وأبطأ"},{"key":"article230","display":"Article 230","note":"تو ثيرتي"},{"key":"limits","display":"limits","note":"مضغوطة، تنزل"},{"key":"monetaryfine","display":"monetary fine","note":"خفيفة، بلا وقفة"},{"key":"nojustification","display":"no justification","note":"أقوى كلمة: تنزل وتستقر"},{"key":"fortymillion","display":"forty million","note":"بطيئة، رقم رقم"}]},{"id":"l67","code":"L67","slot":"السطر الثالث","scene":"القبول المشروط — المشهد السادس","tone":"ثقيلة","toneNote":"قرار ثابت، لا جدال","parts":[{"kind":"word","key":"weaccept","tail":","},{"kind":"text","text":" "},{"kind":"pause","len":"long"},{"kind":"text","text":" "},{"kind":"word","key":"oncondition"},{"kind":"text","text":" that the agreement states "},{"kind":"word","key":"expressly"},{"kind":"text","text":" "},{"kind":"pause","len":"short"},{"kind":"text","text":" that this "},{"kind":"word","key":"deposit"},{"kind":"text","text":" "},{"kind":"word","key":"doesnotmean"},{"kind":"text","text":" any "},{"kind":"word","key":"admission"},{"kind":"text","text":" of "},{"kind":"pause","len":"short"},{"kind":"text","text":" "},{"kind":"word","key":"responsibility","tail":"."},{"kind":"text","text":""}],"words":[{"key":"weaccept","display":"We accept","note":"تنزل، ثابتة (أكسبت)"},{"key":"oncondition","display":"on condition","note":"تعلو قليلاً، بعدها وقفة"},{"key":"expressly","display":"expressly","note":"إكسبريسيلي: مضغوطة"},{"key":"deposit","display":"deposit","note":"ديبوزِت: بطيئة"},{"key":"doesnotmean","display":"does not mean","note":"قطع حاسم، بلا تسرع"},{"key":"admission","display":"admission","note":"أدمِشن: أبطأ"},{"key":"responsibility","display":"responsibility","note":"ريشبونسِبِلتي: تنزل وتستقر"}]}],"body":{"l25":{"title":"الوقفة: ثابتة وهادية","pose":"still","steps":["قف ثابت، الكتفين مرتاحين لتحت.","إيديك مفتوحين قصادك على مستوى الوسط، من غير ما ترفعهم.","مفيش حركة مع الكلام — العين على الوزير بس."]},"l59":{"title":"الوقفة: ثلاث ضربات","pose":"beats","steps":["الإيد الشمال ثابتة على الملف.","الإيد اليمين تعدّ تلاتة على الترابيزة: تو ثيرتي ثري، تو ثيرتي، الغرامة.","الجسم مايتحركش، والوش بلا تعبير."]},"l67":{"title":"الوقفة: قرار مقفول","pose":"settle","steps":["الجسم مقفول، والإيدين قريبين من بعض عند الحزام.","كف واحدة تنزل بهدوء مع «We accept» وتستقر.","بعد كده مفيش حركة خالص لحد آخر السطر."]}}};
+  var root = document.getElementById('root');
+  var playingKey = null, currentEl = null, audioCtx = null;
+
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  function figure(pose){
+    var LABEL = {still:'رسم متحرك لواحد واقف ثابت وإيديه مفتوحين على مستوى الوسط',beats:'رسم متحرك لواحد بيعدّ تلاتة بإيده اليمين وفيه ملف في إيده الشمال',settle:'رسم متحرك لواحد إيديه قريبين من بعض وبينزلهم بهدوء'};
+    var inner = '<g><circle cx="50" cy="22" r="11"/><path d="M50 33 V90"/><path d="M50 90 L40 132"/><path d="M50 90 L60 132"/><path d="M34 136 H46"/><path d="M54 136 H66"/></g>';
+    if(pose==='still') inner += '<g><g class="pm-fig-hand-l"><path d="M38 44 L30 66 L26 84"/><path d="M20 87 H34"/></g><g class="pm-fig-hand-r"><path d="M62 44 L70 66 L74 84"/><path d="M66 87 H80"/></g></g>';
+    if(pose==='beats') inner += '<g><g class="pm-fig-file"><path d="M38 44 L28 64 L26 82"/><rect x="8" y="82" width="24" height="15" rx="3"/></g><g class="pm-fig-hand"><path d="M62 44 L72 62 L60 74"/><path d="M50 78 H66"/></g><g class="pm-fig-count"><path class="pm-beat pm-beat-1" stroke-width="7" d="M51 88 V94"/><path class="pm-beat pm-beat-2" stroke-width="7" d="M58 88 V94"/><path class="pm-beat pm-beat-3" stroke-width="7" d="M65 88 V94"/></g></g>';
+    if(pose==='settle') inner += '<g><g class="pm-fig-settle"><path d="M38 44 L37 76 L45 84"/><path d="M62 44 L63 76 L55 84"/><path d="M44 86 H56"/></g><g class="pm-fig-arrow"><path d="M50 96 V116" stroke-dasharray="4 5"/><path d="M44 110 L50 118 L56 110"/></g></g>';
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','pm-figure pm-pose-'+pose);
+    svg.setAttribute('viewBox','0 0 100 160');
+    svg.setAttribute('role','img');
+    svg.setAttribute('aria-label', LABEL[pose]||'');
+    svg.innerHTML = '<g fill="none" stroke="#e9c877" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">'+inner+'</g>';
+    return svg;
+  }
+
+  function stopAudio(){
+    if(currentEl){ try{ currentEl.pause(); }catch(e){} currentEl = null; }
+    playingKey = null;
+    document.querySelectorAll('.pm-word.is-playing,.pm-word.is-loading').forEach(function(b){ b.classList.remove('is-playing','is-loading'); });
+    document.querySelectorAll('.pm-play.is-playing').forEach(function(b){ b.classList.remove('is-playing'); b.querySelector('.pm-play-icon').textContent='▶'; b.lastChild.textContent='اسمّع السطر كامل'; });
+  }
+
+  function setLoading(key){
+    document.querySelectorAll('[data-audio="'+key+'"]').forEach(function(b){ b.classList.add('is-loading'); });
+  }
+
+  function setPlaying(key){
+    document.querySelectorAll('.pm-word.is-loading,.pm-word.is-playing').forEach(function(b){ b.classList.remove('is-loading','is-playing'); });
+    document.querySelectorAll('.pm-word[data-audio="'+key+'"]').forEach(function(b){ b.classList.add('is-playing'); });
+    var btn = document.querySelector('.pm-play[data-audio="'+key+'"]');
+    if(btn){ btn.classList.add('is-playing'); btn.querySelector('.pm-play-icon').textContent='■'; btn.lastChild.textContent='بيتشغّل… دوس توقفه'; }
+  }
+
+  function fail(msg){
+    stopAudio();
+    var e = document.getElementById('pm-error');
+    e.textContent = msg;
+    e.hidden = false;
+  }
+
+  function webAudioFallback(url, key){
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+      fetch(url).then(function(r){ return r.arrayBuffer(); }).then(function(buf){
+        return new Promise(function(res, rej){ audioCtx.decodeAudioData(buf, res, rej); });
+      }).then(function(decoded){
+        var src = audioCtx.createBufferSource(); src.buffer = decoded; src.connect(audioCtx.destination);
+        src.onended = function(){ if(playingKey===key) stopAudio(); };
+        src.start(0); setPlaying(key); playingKey = key;
+      }).catch(function(err){ fail('الصوت مش راضي يشتغل ('+(err && err.name || 'error')+'). جرّب تفتح اللينك في سفاري.'); });
+    }catch(err){ fail('الصوت مش راضي يشتغل. جرّب تفتح اللينك في سفاري.'); }
+  }
+
+  function play(key){
+    window.__pmState = key;
+    if(playingKey === key){ stopAudio(); return; }
+    stopAudio();
+    document.getElementById('pm-error').hidden = true;
+    var url = 'audio/' + key.replace('.', '-') + '.mp3';
+    setLoading(key);
+    playingKey = key;
+    var a = new Audio();          // created inside the tap: iOS needs this
+    a.preload = 'auto';
+    a.playsInline = true;
+    a.setAttribute('playsinline','');
+    a.src = url;
+    currentEl = a;
+    a.addEventListener('ended', function(){ if(playingKey===key) stopAudio(); });
+    a.addEventListener('playing', function(){ if(playingKey===key) setPlaying(key); });
+    var p = a.play();
+    if(p && p.then){
+      p.then(function(){ if(playingKey===key) setPlaying(key); })
+       .catch(function(err){ if(playingKey!==key) return; webAudioFallback(url, key); });
+    }
+  }
+
+  function pauseMark(len){
+    var s = el('span','pm-pause pm-pause-'+len);
+    s.setAttribute('role','img');
+    s.setAttribute('aria-label', len==='short'?'سكتة قصيرة':'سكتة أطول');
+    return s;
+  }
+
+  var head = el('header','pm-head');
+  var h1 = el('h1', null, 'Crisis Room');
+  var fact = el('p','pm-fact', DATA.lines.length + ' سطور · ' + DATA.lines.reduce(function(n,l){return n+l.words.length;},0) + ' كلمة');
+  var intro = el('p','pm-intro','دوس على أي كلمة ملوّنة تسمعها لوحدها بالأداء المطلوب، وتحت كل سطر زرار يسمّعك السطر كامل. الصوت أمريكي، رجل، بنبرة لجنة.');
+  head.appendChild(h1); head.appendChild(fact); head.appendChild(intro);
+  root.appendChild(head);
+
+  var testWrap = el('div','pm-test');
+  var testBtn = el('button','pm-test-btn','اختبار الصوت'); testBtn.type='button';
+  var testState = el('span','pm-test-state'); testState.setAttribute('role','status');
+  testWrap.appendChild(testBtn); testWrap.appendChild(testState);
+  root.appendChild(testWrap);
+
+  var hint = el('p','pm-hint','لو مش سامع صوت: دوس «اختبار الصوت» فوق، وشوف زرار الصامت في جنب الموبايل مش مقفول، وافتح اللينك في سفاري مش جوّه تطبيق تاني.');
+  root.appendChild(hint);
+
+  var err = el('p','pm-error'); err.id='pm-error'; err.hidden=true; err.setAttribute('role','status');
+  root.appendChild(err);
+
+  var legend = el('p','pm-legend');
+  legend.appendChild(el('span',null,'علامات السكتة في السطر:'));
+  legend.appendChild(pauseMark('short')); legend.appendChild(el('span',null,'سكتة قصيرة'));
+  legend.appendChild(pauseMark('long')); legend.appendChild(el('span',null,'سكتة أطول'));
+  root.appendChild(legend);
+
+  DATA.lines.forEach(function(line){
+    var byKey = {}; line.words.forEach(function(w){ byKey[w.key]=w; });
+    var b = DATA.body[line.id] || null;
+    var sec = el('section','pm-group');
+    sec.appendChild(el('p','pm-group-label', line.slot + ' · ' + line.code));
+    sec.appendChild(el('h2','pm-group-head', line.scene));
+    var panel = el('div','pm-panel');
+
+    var meta = el('div','pm-meta');
+    meta.appendChild(el('span','pm-code', line.code));
+    var tone = el('span','pm-tone');
+    tone.appendChild(el('span','pm-tone-name', line.tone));
+    tone.appendChild(el('span','pm-tone-note', line.toneNote));
+    meta.appendChild(tone);
+    panel.appendChild(meta);
+
+    var p = el('p','pm-line'); p.dir='ltr'; p.lang='en';
+    line.parts.forEach(function(part){
+      if(part.kind==='text'){ p.appendChild(document.createTextNode(part.text)); return; }
+      if(part.kind==='pause'){ p.appendChild(pauseMark(part.len)); return; }
+      var w = byKey[part.key]; if(!w) return;
+      var chunk = el('span','pm-chunk');
+      var btn = el('button','pm-word', w.display);
+      btn.type='button';
+      btn.setAttribute('aria-label', w.display + ': ' + w.note);
+      btn.setAttribute('data-audio', line.id + '.' + w.key);
+      btn.addEventListener('click', function(){ showNote(line.id, w); play(line.id + '.' + w.key); });
+      chunk.appendChild(btn);
+      if(part.tail) chunk.appendChild(el('span','pm-tail', part.tail));
+      p.appendChild(chunk);
+    });
+    panel.appendChild(p);
+
+    var note = el('div','pm-note'); note.setAttribute('aria-live','polite'); note.setAttribute('data-note-for', line.id);
+    note.appendChild(el('span','pm-note-hint','دوس على أي كلمة ملوّنة تسمعها لوحدها.'));
+    panel.appendChild(note);
+
+    var playBtn = el('button','pm-play');
+    playBtn.type='button';
+    playBtn.setAttribute('data-audio', line.id + '.full');
+    var icon = el('span','pm-play-icon','▶'); icon.setAttribute('aria-hidden','true');
+    playBtn.appendChild(icon);
+    playBtn.appendChild(document.createTextNode('اسمّع السطر كامل'));
+    playBtn.addEventListener('click', function(){ play(line.id + '.full'); });
+    panel.appendChild(playBtn);
+
+    if(b){
+      var bodyBox = el('div','pm-body');
+      var figBox = el('div','pm-figure-box'); figBox.appendChild(figure(b.pose));
+      var txt = el('div','pm-body-text');
+      txt.appendChild(el('p','pm-body-title','لغة الجسد · ' + b.title));
+      var ul = el('ul','pm-body-steps');
+      b.steps.forEach(function(s){ ul.appendChild(el('li',null,s)); });
+      txt.appendChild(ul);
+      bodyBox.appendChild(figBox); bodyBox.appendChild(txt);
+      panel.appendChild(bodyBox);
+    }
+    sec.appendChild(panel);
+    root.appendChild(sec);
+  });
+
+  function showNote(lineId, w){
+    var note = document.querySelector('[data-note-for="'+lineId+'"]');
+    if(!note) return;
+    note.innerHTML='';
+    var a = el('span','pm-note-word', w.display); a.dir='ltr'; a.lang='en';
+    note.appendChild(a);
+    note.appendChild(el('span','pm-note-ar', w.note));
+  }
+
+  testBtn.addEventListener('click', function(){
+    testState.textContent = 'بجرّب…';
+    var url = 'audio/l25-honest.mp3';
+    var a = new Audio(); a.preload='auto'; a.playsInline=true; a.src=url;
+    var p = a.play();
+    if(p && p.then){ p.then(function(){ testState.textContent='✓ الصوت شغال'; }).catch(function(e){ testState.textContent='✕ مش شغال ('+(e&&e.name||'error')+')'; }); }
+    else { testState.textContent='✓ الصوت شغال'; }
+  });
+
+  root.appendChild(el('p','pm-closing','الأصوات متولّدة بالكمبيوتر، مش تسجيل حد. الصوت بيتحمّل أول ما تدوس على الكلمة.'));
+  window.__pm = {
+    playing: function(){ return playingKey; },
+    current: function(){ return currentEl ? {src: currentEl.src, ct: +currentEl.currentTime.toFixed(2), paused: currentEl.paused, dur: isFinite(currentEl.duration)?+currentEl.duration.toFixed(2):null, rs: currentEl.readyState} : null; }
+  };
+})();
+</script>
+</body>
+</html>
